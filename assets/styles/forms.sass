@@ -1,0 +1,72 @@
+@use './adaptive' as *
+
+:root
+    --input-padding-gor: 7px
+    --input-padding-ver: 6px
+    --form-control-color: var(--main-color)
+// ------------ FORM ------------ 
+.form
+    display: flex
+    flex-direction: column
+    gap: 16px
+
+// ------------ CHECKBOX (styled as radio) ------------
+.form-control
+    display: flex
+    align-items: center
+    gap: 8px
+    font-size: 0.75rem
+    font-weight: 400
+    color: var(--text-color)
+    cursor: pointer
+    input[type='checkbox']
+        -webkit-appearance: none
+        appearance: none
+        width: 18px
+        height: 18px
+        border: 2px solid var(--main-color)
+        border-radius: 50%
+        background-color: #fff
+        margin: 0
+        cursor: pointer
+        transition: border-width 0.2s ease
+        flex-shrink: 0
+        
+        &:checked
+            border-width: 5px
+
+// ------------ INPUT ------------ 
+.input-wrapper
+    position: relative
+    display: flex
+    flex-direction: column
+    background-color: #CBD5E1
+    border-radius: 8px
+    padding: var(--input-padding-ver) var(--input-padding-gor)
+    gap: 4px
+    border: 2px solid transparent
+    transition: border-color 0.2s ease
+    &:focus-within
+        border-color: var(--main-color)
+    &.input-error
+        border-color: var(--err-color)
+    .label
+        font-size: 0.5rem
+        font-weight: 400
+        color: var(--gray-color)
+    .input
+        display: block
+        width: 100%
+        color: #000
+        border: none
+        background-color: transparent
+        font-size: 0.875rem
+        font-weight: 400
+        padding: 0
+        margin: 0
+        &::placeholder
+            color: var(--gray-color)
+            opacity: 1
+            letter-spacing: -2%
+        &:focus
+            outline: none
